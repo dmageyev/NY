@@ -101,8 +101,6 @@ void turnOffAllLEDs() {
   digitalWrite(COLOR_PIN_B, LOW);
 }
 
-
-
 void playMelodyWithLights() {
   for (int i = 0; i < melodyLength; i++) {
     int frequency = melody[i];
@@ -125,5 +123,30 @@ void playMelodyWithLights() {
 
   noTone(PIEZO_PIN);
   turnOffAllLEDs();
+}
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(PIEZO_PIN, OUTPUT);
+  pinMode(COLOR_PIN_R, OUTPUT);
+  pinMode(COLOR_PIN_G, OUTPUT);
+  pinMode(COLOR_PIN_B, OUTPUT);
+
+  for (int i = 0; i < numLeds; i++) {
+    pinMode(ledPins[i], OUTPUT);
+    digitalWrite(ledPins[i], LOW);
+  }
+
+  digitalWrite(COLOR_PIN_R, LOW);
+  digitalWrite(COLOR_PIN_G, LOW);
+  digitalWrite(COLOR_PIN_B, LOW);
+
+  Serial.println("Налаштування завершено!");
+}
+
+void loop() {
+  playMelodyWithLights();
+  delay(2000);
 }
 
