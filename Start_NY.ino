@@ -76,8 +76,47 @@ const int noteDuration[] = {
   300, 600, 200
 };
 
+
+
+
+
+
 const int melodyLength = sizeof(melody) / sizeof(melody[0]);
 
 int ledPins[] = {LED1_PIN, LED2_PIN, LED3_PIN, LED4_PIN, LED5_PIN, LED6_PIN, LED7_PIN, LED8_PIN};
 const int numLeds = 8;
+
+
+
+
+
+
+
+
+
+
+
+void playMelodyWithLights() {
+  for (int i = 0; i < melodyLength; i++) {
+    int frequency = melody[i];
+    int duration = noteDuration[i];
+    int ledNumber = i % numLeds;
+
+    updateLEDEffect(frequency, i);
+
+    if (frequency != REST) {
+      tone(PIEZO_PIN, frequency, duration);
+    }
+
+    delay(duration + 50);
+
+    // Ефект вимикання LED відповідно до положення клавіші ноти
+    if (frequency != REST) {
+      turnOffEffectByKeyPosition(ledNumber);
+    }
+  }
+
+  noTone(PIEZO_PIN);
+  turnOffAllLEDs();
+}
 
