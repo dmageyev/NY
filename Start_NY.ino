@@ -92,7 +92,14 @@ const int numLeds = 8;
 
 
 
-
+void turnOffAllLEDs() {
+  for (int i = 0; i < numLeds; i++) {
+    digitalWrite(ledPins[i], LOW);
+  }
+  digitalWrite(COLOR_PIN_R, LOW);
+  digitalWrite(COLOR_PIN_G, LOW);
+  digitalWrite(COLOR_PIN_B, LOW);
+}
 
 
 
